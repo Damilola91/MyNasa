@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Nasa Space Portal</title>
+    <link rel="stylesheet" href="./nasa.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="stars-layer stars-layer-1"></div>
+    <div class="stars-layer stars-layer-2"></div>
+    <div class="stars-layer stars-layer-3"></div>
+
+    <div id="image-modal" class="modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close">&times;</button>
+        <img id="modal-image" src="" alt="Nasa Zoom" />
+        <p id="modal-caption"></p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <span class="logo-text">My Nasa Space Portal</span>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#apod" class="nav-link active">APOD</a>
+        <a href="#mars" class="nav-link">Mars Rover</a>
+        <a href="#earth" class="nav-link">Earth</a>
+        <a href="#library" class="nav-link">Media Library</a>
+        <a href="#asteroids" class="nav-link">Asteroids</a>
+      </nav>
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        🌙
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Explore the Cosmos</h1>
+        <p>
+          An interactive portal that uses NASA's official APIs to show you the
+          best of space: images, rovers, Earth, asteroids, and much more.
+        </p>
+        <a href="">Start Your Journey</a>
+      </div>
+    </section>
+
+    <main></main>
+  </body>
+</html>
