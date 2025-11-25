@@ -63,7 +63,7 @@
           <div class="control-group">
             <label for="apod-date">Select a Date:</label>
             <input type="date" id="apod-date" />
-            <button id="apod-load">Load APOD</button>
+            <button id="apod-load">Upload APOD</button>
             <button id="apod-random">Random</button>
           </div>
         </div>
@@ -87,6 +87,22 @@
           <h2>Mars Rover Photos</h2>
           <p>The latest photos sent by the Mars rovers.</p>
         </div>
+
+        <div class="section-controls">
+          <div class="control-group">
+            <label for="mars-rover">Rover:</label>
+            <select id="mars-rover">
+              <option value="curiosity">Curiosity</option>
+              <option value="opportunity">Opportunity</option>
+              <option value="spirit">Spirit</option>
+            </select>
+            <button id="mars-load">Carica ultime foto</button>
+          </div>
+        </div>
+
+        <div id="mars-loader" class="section-loader hidden">Caricamento...</div>
+
+        <div id="mars-gallery" class="grid-gallery"></div>
       </section>
       <section></section>
       <section></section>
