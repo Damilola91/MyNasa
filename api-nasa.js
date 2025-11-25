@@ -20,16 +20,32 @@ export const getApod = async ({ date = null, random = false } = {}) => {
 
 export const getMarsLatest = async (rover) => {
   try {
-    const url = `https://api.nasa.gov/mars-photos/api/v1/rovers/${rover}/latest_photos?api_key=${API_NASA_KEY}`;
+    for (let i = 0; i < 15; i++) {
+      const date = new Date(Date.now() - i * 86400000)
+        .toISOString()
+        .split("T")[0];
 
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("Errore nel recupero foto rover");
+      const url = `https://api.nasa.gov/mars-photos/api/v1/rovers/${rover}/photos?earth_date=${date}&api_key=${API_NASA_KEY}`;
 
-    const data = await res.json();
-    return data.latest_photos || [];
-  } catch (error) {
-    console.error("Errore getMarsLatest():", error);
-    throw error;
+      console.log(`[getMarsLatest] Checking date: ${date}`);
+
+      const res = await fetch(url);
+
+      if (!res.ok) continue; // prova la data precedente
+
+      const data = await res.json();
+
+      if (data.photos && data.photos.length > 0) {
+        console.log("[getMarsLatest] FOUND photos on:", date);
+        return data.photos;
+      }
+    }
+
+    // Se non trova niente dopo 15 giorni
+    return [];
+  } catch (err) {
+    console.error("Errore getMarsLatest():", err);
+    throw err;
   }
 };
 

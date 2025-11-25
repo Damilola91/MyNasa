@@ -88,23 +88,33 @@ const setupAPOD = () => {
 const loadMars = async (rover) => {
   const gallery = $("#mars-gallery");
   const loader = $("#mars-loader");
+
   loader.classList.remove("hidden");
   gallery.innerHTML = "";
 
   try {
     const photos = await getMarsLatest(rover);
+
+    // ⚠️ Se non ci sono foto recenti
+    if (photos.length === 0) {
+      gallery.innerHTML = "<p>No photos found in the last days.</p>";
+      return;
+    }
+
+    // ✔ Altrimenti mostra la gallery
     photos.slice(0, 24).forEach((photo) => {
       const div = document.createElement("div");
       div.className = "gallery-item";
       div.innerHTML = `
-        <img src="${photo.img_src}" class="clickable-image" 
-            data-caption="Rover: ${rover} | Camera: ${photo.camera.full_name}">
+        <img src="${photo.img_src}" class="clickable-image"
+             data-caption="Rover: ${rover} | Camera: ${photo.camera.full_name}">
         <div class="gallery-caption">Sol ${photo.sol}</div>
       `;
       gallery.appendChild(div);
     });
-  } catch {
-    gallery.innerHTML = "<p>Errore nel caricare le foto</p>";
+  } catch (err) {
+    console.error(err);
+    gallery.innerHTML = "<p>Errore nel caricare le foto.</p>";
   } finally {
     loader.classList.add("hidden");
   }
