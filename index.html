@@ -48,10 +48,54 @@
           An interactive portal that uses NASA's official APIs to show you the
           best of space: images, rovers, Earth, asteroids, and much more.
         </p>
-        <a href="">Start Your Journey</a>
+        <a href="#apod" class="hero-btn">Start Your Journey</a>
       </div>
     </section>
 
-    <main></main>
+    <main>
+      <section id="apod" class="page-section">
+        <div class="section-header">
+          <h2>Astronomy Picture of the Day</h2>
+          <p>Every day a new image from space, chosen by NASA.</p>
+        </div>
+
+        <div class="section-controls">
+          <div class="control-group">
+            <label for="apod-date">Select a Date:</label>
+            <input type="date" id="apod-date" />
+            <button id="apod-load">Load APOD</button>
+            <button id="apod-random">Random</button>
+          </div>
+        </div>
+
+        <div id="apod-loader" class="section-loader hidden">Loading...</div>
+
+        <div id="apod-card" class="card apod-card">
+          <div class="card-media">
+            <img id="apod-image" src="" alt="APOD" class="clickable-image" />
+          </div>
+          <div class="card-body">
+            <h3 id="apod-title">Loading...</h3>
+            <p id="apod-date-text"></p>
+            <p id="apod-desc"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mars" class="page-section">
+        <div class="section-header">
+          <h2>Mars Rover Photos</h2>
+          <p>The latest photos sent by the Mars rovers.</p>
+        </div>
+      </section>
+      <section></section>
+      <section></section>
+      <section></section>
+    </main>
+
+    <footer>
+      <p></p>
+    </footer>
+    <script type="module" src="./nasa.js"></script>
   </body>
 </html>
