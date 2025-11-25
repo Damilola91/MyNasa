@@ -6,11 +6,13 @@
     <title>My Nasa Space Portal</title>
     <link rel="stylesheet" href="./nasa.css" />
   </head>
+
   <body class="theme-dark">
     <div class="stars-layer stars-layer-1"></div>
     <div class="stars-layer stars-layer-2"></div>
     <div class="stars-layer stars-layer-3"></div>
 
+    <!-- MODAL -->
     <div id="image-modal" class="modal">
       <div class="modal-backdrop"></div>
       <div class="modal-content">
@@ -20,6 +22,7 @@
       </div>
     </div>
 
+    <!-- HEADER -->
     <header class="site-header">
       <div class="header-inner">
         <div class="logo">
@@ -30,7 +33,6 @@
 
       <nav>
         <a href="#apod" class="nav-link active">APOD</a>
-        <a href="#mars" class="nav-link">Mars Rover</a>
         <a href="#earth" class="nav-link">Earth</a>
         <a href="#library" class="nav-link">Media Library</a>
         <a href="#asteroids" class="nav-link">Asteroids</a>
@@ -41,18 +43,20 @@
       </button>
     </header>
 
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-content">
         <h1>Explore the Cosmos</h1>
         <p>
-          An interactive portal that uses NASA's official APIs to show you the
-          best of space: images, rovers, Earth, asteroids, and much more.
+          An interactive portal using NASA's official APIs to show space
+          wonders: APOD, Earth imagery, NASA Library and asteroid tracking.
         </p>
         <a href="#apod" class="hero-btn">Start Your Journey</a>
       </div>
     </section>
 
     <main>
+      <!-- APOD -->
       <section id="apod" class="page-section">
         <div class="section-header">
           <h2>Astronomy Picture of the Day</h2>
@@ -82,36 +86,11 @@
         </div>
       </section>
 
-      <section id="mars" class="page-section">
-        <div class="section-header">
-          <h2>Mars Rover Photos</h2>
-          <p>The latest photos sent by the Mars rovers.</p>
-        </div>
-
-        <div class="section-controls">
-          <div class="control-group">
-            <label for="mars-rover">Rover:</label>
-            <select id="mars-rover">
-              <option value="curiosity">Curiosity</option>
-              <option value="opportunity">Opportunity</option>
-              <option value="spirit">Spirit</option>
-            </select>
-            <button id="mars-load">Upload latest photos</button>
-          </div>
-        </div>
-
-        <div id="mars-loader" class="section-loader hidden">Loading...</div>
-
-        <div id="mars-gallery" class="grid-gallery"></div>
-      </section>
-
+      <!-- EARTH -->
       <section id="earth" class="page-section">
         <div class="section-header">
           <h2>Earth Imagery</h2>
-          <p>
-            Satellite view of the Earth from specific coordinates using the
-            Earth Imagery API.
-          </p>
+          <p>Satellite view of the Earth using the Earth Imagery API.</p>
         </div>
 
         <div class="section-controls">
@@ -153,6 +132,7 @@
         </div>
       </section>
 
+      <!-- LIBRARY -->
       <section id="library" class="page-section">
         <div class="section-header">
           <h2>NASA Image &amp; Video Library</h2>
@@ -175,10 +155,11 @@
         <div id="library-gallery" class="grid-gallery"></div>
       </section>
 
+      <!-- ASTEROIDS -->
       <section id="asteroids" class="page-section">
         <div class="section-header">
           <h2>Asteroids — NeoWs</h2>
-          <p>Near-Earth Objects (NEOs) detected today.</p>
+          <p>Near-Earth Objects detected today.</p>
         </div>
 
         <div id="asteroids-loader" class="section-loader hidden">
@@ -191,11 +172,11 @@
 
     <footer class="site-footer">
       <p>
-        Data provided by<a href="https://api.nasa.gov" target="_blank"
-          >NASA Open APIs</a
-        >. Demo site built in vanilla HTML, CSS, and JavaScript.
+        Data provided by
+        <a href="https://api.nasa.gov" target="_blank">NASA Open APIs</a>.
       </p>
     </footer>
+
     <script type="module" src="./nasa.js"></script>
   </body>
 </html>

@@ -3,7 +3,6 @@ import {
   getAsteroidsToday,
   getEarthImage,
   searchLibrary,
-  getMarsLatest,
 } from "./api-nasa.js";
 
 const $ = (s) => document.querySelector(s);
@@ -12,14 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
   setupTheme();
   setupModal();
   setupAPOD();
-  setupMars();
   setupEarth();
   setupLibrary();
   setupAsteroids();
 });
 
+/* THEME */
 const setupTheme = () => {
   const btn = $("#theme-toggle");
+
   btn.addEventListener("click", () => {
     document.body.classList.toggle("theme-dark");
     document.body.classList.toggle("theme-light");
@@ -29,6 +29,7 @@ const setupTheme = () => {
   });
 };
 
+/* MODAL */
 const setupModal = () => {
   const modal = $("#image-modal");
   const modalImg = $("#modal-image");
@@ -46,11 +47,13 @@ const setupModal = () => {
   $("#modal-close").addEventListener("click", () =>
     modal.classList.remove("open")
   );
+
   modal
     .querySelector(".modal-backdrop")
     .addEventListener("click", () => modal.classList.remove("open"));
 };
 
+/* APOD */
 const loadAPOD = async (date = null, random = false) => {
   const loader = $("#apod-loader");
   loader.classList.remove("hidden");
@@ -66,7 +69,7 @@ const loadAPOD = async (date = null, random = false) => {
     img.src = data.url;
     img.dataset.caption = data.title;
   } catch {
-    $("#apod-title").textContent = "Errore nel caricare APOD";
+    $("#apod-title").textContent = "Errore APOD";
   } finally {
     loader.classList.add("hidden");
   }
@@ -77,76 +80,31 @@ const setupAPOD = () => {
 
   $("#apod-load").addEventListener("click", () => {
     const date = $("#apod-date").value;
-    loadAPOD(date ? date : null);
+    loadAPOD(date || null);
   });
 
-  $("#apod-random").addEventListener("click", () => {
-    loadAPOD(null, true);
-  });
+  $("#apod-random").addEventListener("click", () => loadAPOD(null, true));
 };
 
-const loadMars = async (rover) => {
-  const gallery = $("#mars-gallery");
-  const loader = $("#mars-loader");
-
-  loader.classList.remove("hidden");
-  gallery.innerHTML = "";
-
-  try {
-    const photos = await getMarsLatest(rover);
-
-    // ⚠️ Se non ci sono foto recenti
-    if (photos.length === 0) {
-      gallery.innerHTML = "<p>No photos found in the last days.</p>";
-      return;
-    }
-
-    // ✔ Altrimenti mostra la gallery
-    photos.slice(0, 24).forEach((photo) => {
-      const div = document.createElement("div");
-      div.className = "gallery-item";
-      div.innerHTML = `
-        <img src="${photo.img_src}" class="clickable-image"
-             data-caption="Rover: ${rover} | Camera: ${photo.camera.full_name}">
-        <div class="gallery-caption">Sol ${photo.sol}</div>
-      `;
-      gallery.appendChild(div);
-    });
-  } catch (err) {
-    console.error(err);
-    gallery.innerHTML = "<p>Errore nel caricare le foto.</p>";
-  } finally {
-    loader.classList.add("hidden");
-  }
-};
-
-const setupMars = () => {
-  $("#mars-load").addEventListener("click", () => {
-    loadMars($("#mars-rover").value);
-  });
-
-  loadMars("curiosity");
-};
-
+/* EARTH */
 const setupEarth = () => {
   $("#earth-load").addEventListener("click", async () => {
     const lat = $("#earth-lat").value;
     const lon = $("#earth-lon").value;
     const date = $("#earth-date").value;
 
-    if (!lat || !lon || !date) return alert("Inserisci tutti i campi");
+    if (!lat || !lon || !date) return alert("Insert all fields");
 
     const loader = $("#earth-loader");
     loader.classList.remove("hidden");
 
     try {
       const url = await getEarthImage(lat, lon, date);
-
       $("#earth-image").src = url;
       $("#earth-meta").textContent = `Lat: ${lat} Lon: ${lon} (${date})`;
       $("#earth-result").classList.remove("hidden");
     } catch {
-      $("#earth-meta").textContent = "Errore nel caricare immagine";
+      $("#earth-meta").textContent = "Error loading image";
       $("#earth-result").classList.remove("hidden");
     } finally {
       loader.classList.add("hidden");
@@ -154,6 +112,7 @@ const setupEarth = () => {
   });
 };
 
+/* LIBRARY */
 const setupLibrary = () => {
   $("#library-search").addEventListener("click", async () => {
     const query = $("#library-query").value.trim();
@@ -182,13 +141,14 @@ const setupLibrary = () => {
         gallery.appendChild(div);
       });
     } catch {
-      gallery.innerHTML = "<p>Errore nella ricerca</p>";
+      gallery.innerHTML = "<p>Error searching</p>";
     } finally {
       loader.classList.add("hidden");
     }
   });
 };
 
+/* ASTEROIDS */
 const setupAsteroids = async () => {
   const container = $("#asteroids-list");
   const loader = $("#asteroids-loader");
@@ -213,10 +173,9 @@ const setupAsteroids = async () => {
           </span>
         </div>
         <div class="asteroid-meta">
-          
-        Diameter: ${neo.estimated_diameter.meters.estimated_diameter_max.toFixed(
-          1
-        )} m<br>
+          Diameter: ${neo.estimated_diameter.meters.estimated_diameter_max.toFixed(
+            1
+          )} m<br>
           Speed: ${parseInt(
             neo.close_approach_data[0].relative_velocity.kilometers_per_hour
           )} km/h<br>
@@ -228,7 +187,7 @@ const setupAsteroids = async () => {
       container.appendChild(div);
     });
   } catch {
-    container.innerHTML = "<p>Errore nel caricare gli asteroidi</p>";
+    container.innerHTML = "<p>Error loading asteroids</p>";
   } finally {
     loader.classList.add("hidden");
   }
